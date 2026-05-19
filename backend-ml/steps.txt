@@ -1,0 +1,5 @@
+1. cd backend-ml
+2. venv/Scripts/activate
+3. pip install -r requirements.txt
+4. uvicorn app.main:app --reload
+5. visit `http://127.0.0.1:8000`
