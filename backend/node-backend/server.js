@@ -10,7 +10,6 @@ cron.schedule('0 * * * *', async () => {
     console.log("⏰ Running Hourly Stock Sync & Alert Check...");
     try {
         const lowStockItems = await syncInventory();
-        // const lowStockItems = []; // Mock to prevent error
 
         if (lowStockItems.length > 0) {
             console.log(`⚠️ Found ${lowStockItems.length} low stock items. Sending alerts...`);
@@ -25,6 +24,13 @@ cron.schedule('0 * * * *', async () => {
     }
 });
 
+// --- RENDER PORT FIX ---
+const PORT = process.env.PORT || 5000;
+
 mongoose.connect(process.env.MONGO_URI)
-    .then(() => app.listen(5000, () => console.log("🚀 OpsAgent Orchestrator Online")))
-    .catch(err => console.log(err));
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`🚀 OpsAgent Orchestrator Online on port ${PORT}`);
+        });
+    })
+    .catch(err => console.log("Database Connection Error:", err));
