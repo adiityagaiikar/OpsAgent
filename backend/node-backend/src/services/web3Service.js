@@ -1,5 +1,5 @@
 const { ethers } = require('ethers');
-const contractABI = require('../../../web3/artifacts/contracts/VendorEscrow.sol/VendorEscrow.json').abi;
+const contractABI = require('./VendorEscrow.json').abi;
 
 const provider = new ethers.JsonRpcProvider(process.env.RPC_URL);
 const signer = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
